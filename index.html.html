@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jassi Mumma 💖 Sujiii</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      padding: 35px;
+      border-radius: 30px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: pop 0.8s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff2f6d;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #444;
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 22px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff2f6d;
+      color: white;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+      background: #ff5c8a;
+    }
+
+    .no {
+      background: #eee;
+      color: #333;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .fade {
+      animation: fade 1s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Proposal Animation */
+    .proposal {
+      position: relative;
+      margin: 20px auto;
+      width: 140px;
+      height: 140px;
+      animation: pop 0.8s ease;
+    }
+
+    .ring {
+      font-size: 60px;
+      animation: ringPop 1.5s ease infinite;
+    }
+
+    @keyframes ringPop {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+      50% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 18px;
+      animation: sparkle 1.5s ease infinite;
+    }
+
+    @keyframes sparkle {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1.4); opacity: 1; }
+    }
+
+    /* Fireworks */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Romantic Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5d29b2c33f.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Celebration Music -->
+<audio id="celebrateMusic">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/12/audio_71c7c5c3d6.mp3?filename=success-fanfare-trumpets-6185.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container fade" id="card"></div>
+
+<script>
+  const card = document.getElementById("card");
+  const music = document.getElementById("bgMusic");
+  const celebrateMusic = document.getElementById("celebrateMusic");
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  document.addEventListener("click", () => {
+    music.play().catch(()=>{});
+  }, { once: true });
+
+  /* =======================
+     💖 20 CUTE QUESTIONS 💖
+     ======================= */
+
+  const screens = [
+    `
+      <h1>Hey Jassi Mumma 💕</h1>
+      <p>
+        Before I ask you something really special…  
+        I just want you to know something first 😌  
+        <br><br>
+        You make my bad days softer,  
+        my good days brighter,  
+        and my heart happier just by being you 🥹💖  
+        <br><br>
+        Ready for something cute? 🥰
+      </p>
+      <button class="yes" onclick="next()">Okayyy 💕</button>
+    `,
+    `
+      <h1>Question 1 💭</h1>
+      <p>
+        Do you know what my favorite place is? 🌍  
+        <br><br>
+        a) Somewhere fancy ✨  
+        b) Somewhere peaceful 🌙  
+        c) Somewhere warm ☀️  
+        d) Wherever you are 💖
+      </p>
+      <button class="yes" onclick="next()">Obviously D 😌</button>
+    `,
+    `
+      <h1>Question 2 😊</h1>
+      <p>
+        If smiles were stars ✨  
+        yours would light up my whole sky 🌌  
+        <br><br>
+        Cute thought, right? 🥰
+      </p>
+      <button class="yes" onclick="next()">Very cute 💖</button>
+    `,
+    `
+      <h1>Question 3 💌</h1>
+      <p>
+        Who do you think makes my heart beat faster? 💓  
+        <br><br>
+        a) Coffee ☕  
+        b) Music 🎶  
+        c) You 🥰  
+        d) Obviously you 😏
+      </p>
+      <button class="yes" onclick="next()">C + D 😌</button>
+    `,
+    `
+      <h1>Question 4 😌</h1>
+      <p>
+        If I had a bad day,  
+        would one smile from you fix it instantly? 🥹💖
+      </p>
+      <button class="yes" onclick="next()">Yes 🥰</button>
+    `,
+    `
+      <h1>Question 5 🌸</h1>
+      <p>
+        If I said you’re my favorite notification 📱  
+        would you believe me? 😏💬
+      </p>
+      <button class="yes" onclick="next()">Obviously 💖</button>
+    `,
+    `
+      <h1>Question 6 💕</h1>
+      <p>
+        If we shared food 🍟  
+        would you let me steal your last bite? 😌
+      </p>
+      <button class="yes" onclick="next()">Maybe 😏</button>
+    `,
+    `
+      <h1>Question 7 🌙</h1>
+      <p>
+        If I couldn’t sleep,  
+        would you stay awake just to talk to me? 🥺💬
+      </p>
+      <button class="yes" onclick="next()">Of course 💖</button>
+    `,
+    `
+      <h1>Question 8 😍</h1>
+      <p>
+        If we walked together,  
+        would you hold my hand or my hoodie sleeve? 🤍😏
+      </p>
+      <button class="yes" onclick="next()">Both 😌</button>
+    `,
+    `
+      <h1>Question 9 🧸</h1>
+      <p>
+        If hugs were medicine 🤗  
+        would you be my doctor forever? 😌💖
+      </p>
+      <button class="yes" onclick="next()">Yes 🥰</button>
+    `,
+    `
+      <h1>Question 10 💭</h1>
+      <p>
+        Be honest…  
+        do I live rent-free in your mind sometimes? 😏💭
+      </p>
+      <button class="yes" onclick="next()">Maybe 👀💖</button>
+    `,
+    `
+      <h1>Question 11 🌷</h1>
+      <p>
+        If I wrote your name in my heart 💌  
+        would you promise not to erase it? 🥹💖
+      </p>
+      <button class="yes" onclick="next()">Never 💕</button>
+    `,
+    `
+      <h1>Question 12 🌸</h1>
+      <p>
+        If happiness had a nickname,  
+        would it secretly be Jassi Mumma? 😌💖
+      </p>
+      <button class="yes" onclick="next()">Yes 😭💕</button>
+    `,
+    `
+      <h1>Question 13 😏</h1>
+      <p>
+        If we shared one earphone 🎧  
+        would you choose the song or let me? 😌🎶
+      </p>
+      <button class="yes" onclick="next()">You choose 💖</button>
+    `,
+    `
+      <h1>Question 14 🥹</h1>
+      <p>
+        If I promised to always stand by you 🤍  
+        would you promise not to walk alone? 🥺💌
+      </p>
+      <button class="yes" onclick="next()">Promise 💕</button>
+    `,
+    `
+      <h1>Question 15 🌹</h1>
+      <p>
+        If love had a face,  
+        do you think it would look a little like me? 😏💖
+      </p>
+      <button class="yes" onclick="next()">Maybe 😌</button>
+    `,
+    `
+      <h1>Question 16 ✨</h1>
+      <p>
+        If I said I miss you right now…  
+        would you believe me? 🥹💭
+      </p>
+      <button class="yes" onclick="next()">Yes 💕</button>
+    `,
+    `
+      <h1>Question 17 💖</h1>
+      <p>
+        If forever was a place 🌍  
+        would you want to go there with me? 🥰💍
+      </p>
+      <button class="yes" onclick="next()">Yes 😭💕</button>
+    `,
+    `
+      <h1>Question 18 🌈</h1>
+      <p>
+        If I said you’re my favorite human 🧍‍♀️  
+        would you smile right now? 😊💖
+      </p>
+      <button class="yes" onclick="next()">Smiling 😭💖</button>
+    `,
+    `
+      <h1>Question 19 💫</h1>
+      <p>
+        If I held your hand right now 🤍  
+        would you squeeze back? 😌💖
+      </p>
+      <button class="yes" onclick="next()">Of course 🥰</button>
+    `,
+    `
+      <h1>Question 20 🥹</h1>
+      <p>
+        Last warm-up question, Jassi Mumma…  
+        <br><br>
+        Are you ready for the most important question of all? 💘💍
+      </p>
+      <button class="yes" onclick="next()">Yes 💖</button>
+    `,
+    `
+      <h1>Jassi Mumma 💖</h1>
+      <div class="proposal">
+        <div class="ring">💍</div>
+        <div class="sparkle" style="top:10px;left:10px;">✨</div>
+        <div class="sparkle" style="top:20px;right:15px;">✨</div>
+        <div class="sparkle" style="bottom:20px;left:20px;">✨</div>
+        <div class="sparkle" style="bottom:10px;right:10px;">✨</div>
+      </div>
+      <p>
+        From silly laughs to quiet moments…  
+        From random talks to deep feelings…  
+        Somehow, you became my favorite part of everything 🥰  
+        <br><br>
+        So here it is…  
+        <strong>Will you be my Valentine? 💘</strong>
+      </p>
+      <button class="yes" onclick="yes()">YES 💕</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    `
+  ];
+
+  let index = 0;
+  card.innerHTML = screens[index];
+
+  function next() {
+    index++;
+    card.classList.remove("fade");
+    void card.offsetWidth;
+    card.classList.add("fade");
+    card.innerHTML = screens[index];
+  }
+
+  /* FIREWORKS ENGINE */
+  let fireworksActive = false;
+  const particles = [];
+
+  function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.5;
+    const count = 30 + Math.random() * 20;
+
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 / count) * i;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * (2 + Math.random() * 3),
+        vy: Math.sin(angle) * (2 + Math.random() * 3),
+        life: 60,
+        alpha: 1
+      });
+    }
+  }
+
+  function animateFireworks() {
+    if (!fireworksActive) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.03;
+      p.life--;
+      p.alpha -= 0.015;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 105, 180, ${p.alpha})`;
+      ctx.fill();
+
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    requestAnimationFrame(animateFireworks);
+  }
+
+  function startFireworks() {
+    fireworksActive = true;
+    animateFireworks();
+    const interval = setInterval(createFirework, 450);
+    setTimeout(() => {
+      fireworksActive = false;
+      clearInterval(interval);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }, 7000);
+  }
+
+  function yes() {
+    music.pause();
+    celebrateMusic.currentTime = 0;
+    celebrateMusic.play().catch(()=>{});
+    startFireworks();
+    card.innerHTML = `
+      <h1>She said YES 😭💖</h1>
+      <div class="proposal">
+        <div class="ring">💍</div>
+        <div class="sparkle" style="top:10px;left:10px;">✨</div>
+        <div class="sparkle" style="top:20px;right:15px;">✨</div>
+        <div class="sparkle" style="bottom:20px;left:20px;">✨</div>
+        <div class="sparkle" style="bottom:10px;right:10px;">✨</div>
+      </div>
+      <p>
+        Jassi Mumma… you just made Sujiii the happiest person alive 🥰  
+        <br><br>
+        This Valentine’s Day and every day after,  
+        I promise to choose you,  
+        laugh with you,  
+        and love you a little more every single day 🌹✨  
+        <br><br>
+        Happy Valentine’s Day, my favorite person 💌
+      </p>
+      <button class="yes" onclick="location.reload()">Replay 💘</button>
+    `;
+  }
+
+  // No button runs away 😅
+  document.addEventListener("mouseover", (e) => {
+    if (e.target && e.target.id === "noBtn") {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      e.target.style.left = x + "px";
+      e.target.style.top = y + "px";
+    }
+  });
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 350);
+
+  // Mobile tap hearts 💕
+  document.addEventListener("touchstart", (e) => {
+    const heart = document.createElement("div");
+    heart.innerText = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = e.touches[0].clientX + "px";
+    heart.style.top = e.touches[0].clientY + "px";
+    heart.style.fontSize = "22px";
+    heart.style.animation = "fade 1s ease forwards";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  });
+</script>
+
+</body>
+</html>
